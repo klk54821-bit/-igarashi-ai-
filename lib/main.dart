@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'screens/chat_screen.dart'; // ဒီဟာလေး အသစ်ထည့်ထားတယ်
 
 void main() {
   runApp(const IgarashiApp());
@@ -46,7 +45,6 @@ class HomeScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // App Name
               Text(
                 'IGARASHI AI',
                 textAlign: TextAlign.center,
@@ -57,10 +55,7 @@ class HomeScreen extends StatelessWidget {
                   color: Colors.white,
                 ),
               ).animate().fadeIn(duration: 800.ms).slideY(begin: -0.2, end: 0),
-              
               const SizedBox(height: 10),
-              
-              // Tagline
               Text(
                 'သင့်ရဲ့ ဂျပန်စကားပြော သူငယ်ချင်း',
                 textAlign: TextAlign.center,
@@ -69,32 +64,18 @@ class HomeScreen extends StatelessWidget {
                   color: Colors.white70,
                 ),
               ).animate().fadeIn(delay: 300.ms, duration: 800.ms),
-
               const SizedBox(height: 60),
-
-              // Button 1 (AI နဲ့ စကားပြောမယ်)
               _buildGlassButton(
                 title: 'AI နဲ့ စကားပြောမယ်',
                 icon: Icons.mic,
-                onTap: () {
-                  // ChatScreen ကို သွားဖို့ ချိတ်ဆက်ထားတယ်
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => const ChatScreen()),
-                  );
-                },
+                onTap: () {},
                 delay: 500,
               ),
-              
               const SizedBox(height: 20),
-
-              // Button 2 (နေ့စဉ် သင်ခန်းစာ)
               _buildGlassButton(
                 title: 'နေ့စဉ် သင်ခန်းစာ',
                 icon: Icons.book,
-                onTap: () {
-                  // နောက်မှ ထည့်မယ်
-                },
+                onTap: () {},
                 delay: 700,
               ),
             ],
