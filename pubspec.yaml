@@ -1,0 +1,22 @@
+name: igarashi_ai
+description: A friendly AI language learning app.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  google_fonts: ^6.2.1       # ဖောင့်လှလှအတွက်
+  flutter_animate: ^4.5.0    # Animation တွေအတွက်
+  http: ^1.1.0               # AI နဲ့ ချိတ်ဆက်ဖို့
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
