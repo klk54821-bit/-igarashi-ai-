@@ -12,7 +12,7 @@ dependencies:
   google_fonts: ^6.2.1
   flutter_animate: ^4.5.0
   http: ^1.1.0
-  speech_to_text: ^7.0.0
+  speech_to_text: ^6.6.2  # ဒီနေရာမှာ ပြင်လိုက်ပါပြီ
   flutter_tts: ^4.0.2
 
 dev_dependencies:
