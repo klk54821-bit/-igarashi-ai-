@@ -1,17 +1,8 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:flutter_tts/flutter_tts.dart';
 
 class AIService {
-  // ဒီနေရာမှာ သင့်ရဲ့ Gemini API Key ကို ထည့်ပါ
-  final String apiKey = 'AQ.Ab8RN6ISHZ86Wgb-fCsX1TeK5cmjKzq9mEOhgTj6i4rtRjFaRA'; 
-  final FlutterTts _flutterTts = FlutterTts();
-
-  AIService() {
-    _flutterTts.setLanguage("ja-JP");
-    _flutterTts.setSpeechRate(0.5); 
-    _flutterTts.setPitch(1.0);
-  }
+  final String apiKey = 'သင့်_API_KEY_ဒီမှာထည့်'; 
 
   final String systemPrompt = """
   You are "Igarashi", a fun and chill conversation buddy.
@@ -42,25 +33,12 @@ class AIService {
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
-        String reply = data['candidates'][0]['content']['parts'][0]['text'];
-        
-        String japaneseOnly = reply.replaceAll(RegExp(r'[\u1000-\u109F]'), ''); 
-        speak(japaneseOnly);
-        
-        return reply;
+        return data['candidates'][0]['content']['parts'][0]['text'];
       } else {
-        return "Error: API နဲ့ ချိတ်ဆက်လို့မရပါဘူး။";
+        return "Error: Could not connect to API.";
       }
     } catch (e) {
-      return "Error တက်သွားပါတယ်: $e";
+      return "Error: $e";
     }
-  }
-
-  Future<void> speak(String text) async {
-    await _flutterTts.speak(text);
-  }
-
-  Future<void> stopSpeaking() async {
-    await _flutterTts.stop();
   }
 }
