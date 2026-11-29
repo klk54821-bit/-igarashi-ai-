@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'screens/chat_screen.dart'; // ဒီဟာလေး ထည့်ထားဖို့ လိုပါတယ်
+import 'screens/chat_screen.dart';
 
 void main() {
   runApp(const IgarashiApp());
@@ -17,7 +17,7 @@ class IgarashiApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: Brightness.dark,
-        scaffoldBackgroundColor: const Color(0xFF1A1A2E),
+        scaffoldBackgroundColor: const Color(0xFF0F172A), // Cloud Blue အမှောင်
         textTheme: GoogleFonts.poppinsTextTheme(ThemeData.dark().textTheme),
       ),
       home: const HomeScreen(),
@@ -37,26 +37,31 @@ class HomeScreen extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF1A1A2E), Color(0xFF16213E), Color(0xFF0F3460)],
+            // Cloud Blue Gradient
+            colors: [Color(0xFF0F172A), Color(0xFF1E3A8A), Color(0xFF3B82F6)],
           ),
         ),
         child: Padding(
-          padding: const EdgeInsets.all(20.0),
+          padding: const EdgeInsets.all(24.0),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // Title
               Text(
                 'IGARASHI AI',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.poppins(
-                  fontSize: 40,
+                  fontSize: 42,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 4,
+                  letterSpacing: 3,
                   color: Colors.white,
                 ),
               ).animate().fadeIn(duration: 800.ms).slideY(begin: -0.2, end: 0),
+              
               const SizedBox(height: 10),
+              
+              // Tagline
               Text(
                 'သင့်ရဲ့ ဂျပန်စကားပြော သူငယ်ချင်း',
                 textAlign: TextAlign.center,
@@ -65,10 +70,12 @@ class HomeScreen extends StatelessWidget {
                   color: Colors.white70,
                 ),
               ).animate().fadeIn(delay: 300.ms, duration: 800.ms),
+
               const SizedBox(height: 60),
-              
-              // ခလုတ် ၁ (Chat Screen ကို သွားမယ်)
+
+              // Glass Button 1
               _buildGlassButton(
+                context: context,
                 title: 'AI နဲ့ စကားပြောမယ်',
                 icon: Icons.mic,
                 onTap: () {
@@ -81,9 +88,10 @@ class HomeScreen extends StatelessWidget {
               ),
               
               const SizedBox(height: 20),
-              
-              // ခလုတ် ၂ (ခဏထားမယ်)
+
+              // Glass Button 2
               _buildGlassButton(
+                context: context,
                 title: 'နေ့စဉ် သင်ခန်းစာ',
                 icon: Icons.book,
                 onTap: () {},
@@ -97,6 +105,7 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _buildGlassButton({
+    required BuildContext context,
     required String title,
     required IconData icon,
     required VoidCallback onTap,
@@ -105,22 +114,29 @@ class HomeScreen extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 24),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.1),
+          color: Colors.white.withOpacity(0.1), // Glass effect
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: Colors.white.withOpacity(0.2)),
+          border: Border.all(color: Colors.white.withOpacity(0.3)), // Glass border
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.1),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            )
+          ],
         ),
         child: Row(
           children: [
-            Icon(icon, color: Colors.white, size: 28),
-            const SizedBox(width: 15),
+            Icon(icon, color: Colors.white, size: 30),
+            const SizedBox(width: 20),
             Text(
               title,
               style: GoogleFonts.notoSansMyanmar(
                 fontSize: 18,
                 color: Colors.white,
-                fontWeight: FontWeight.w500,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ],
