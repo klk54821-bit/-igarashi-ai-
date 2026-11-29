@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'screens/chat_screen.dart'; // ဒီဟာလေး ထည့်ထားဖို့ လိုပါတယ်
 
 void main() {
   runApp(const IgarashiApp());
@@ -65,13 +66,23 @@ class HomeScreen extends StatelessWidget {
                 ),
               ).animate().fadeIn(delay: 300.ms, duration: 800.ms),
               const SizedBox(height: 60),
+              
+              // ခလုတ် ၁ (Chat Screen ကို သွားမယ်)
               _buildGlassButton(
                 title: 'AI နဲ့ စကားပြောမယ်',
                 icon: Icons.mic,
-                onTap: () {},
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const ChatScreen()),
+                  );
+                },
                 delay: 500,
               ),
+              
               const SizedBox(height: 20),
+              
+              // ခလုတ် ၂ (ခဏထားမယ်)
               _buildGlassButton(
                 title: 'နေ့စဉ် သင်ခန်းစာ',
                 icon: Icons.book,
