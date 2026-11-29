@@ -10,7 +10,6 @@ jobs:
         distribution: 'zulu'
         java-version: '17'
         
-    # Flutter Version ကို အသစ် (3.22.0) ကို ပြောင်းထားပါတယ်
     - uses: subosito/flutter-action@v2
       with:
         flutter-version: '3.22.0'
@@ -19,12 +18,16 @@ jobs:
     - name: Create Flutter Android Base
       run: flutter create --platforms=android --project-name igarashi_ai .
       
-    # Kotlin နဲ့ Gradle Version တွေကို အလိုအလျောက် အသစ်ပြောင်းခိုင်းတာပါ
     - name: Force Update Kotlin & Gradle
       run: |
         sed -i 's/ext.kotlin_version = .*/ext.kotlin_version = "1.9.22"/' android/build.gradle
         sed -i 's/com.android.tools.build:gradle:.*/com.android.tools.build:gradle:8.3.0/' android/build.gradle
         sed -i 's/distributionUrl=.*/distributionUrl=https\\:\/\/services.gradle.org\/distributions\/gradle-8.4-all.zip/' android/gradle/wrapper/gradle-wrapper.properties
+        
+    # ဒီအဆင့်က Maven Server ကို Google ရဲ့ Server ကို ပြောင်းပေးတာပါ (Error ဖြေရှင်းဖို့)
+    - name: Change Maven Repository
+      run: |
+        sed -i 's|maven { url "https://repo.maven.apache.org/maven2" }|maven { url "https://maven.google.com" }|g' android/build.gradle
         
     - name: Get dependencies
       run: flutter pub get
