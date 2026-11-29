@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class AIService {
-  final String apiKey = 'သင့်_API_KEY_ဒီမှာထည့်'; 
+  final String apiKey = 'AQ.Ab8RN6ISHZ86Wgb-fCsX1TeK5cmjKzq9mEOhgTj6i4rtRjFaRA'; 
 
   final String systemPrompt = """
   You are "Igarashi", a fun and chill conversation buddy.
