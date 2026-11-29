@@ -16,7 +16,6 @@ class _ChatScreenState extends State<ChatScreen> {
   final List<Map<String, String>> _messages = [];
   bool _isLoading = false;
 
-  // Voice အတွက်
   stt.SpeechToText _speech = stt.SpeechToText();
   bool _isListening = false;
 
@@ -29,7 +28,6 @@ class _ChatScreenState extends State<ChatScreen> {
     });
     _controller.clear();
 
-    // AI ကို မေးမယ် (အသံထွက်ပါ ဖတ်ခိုင်းမယ်)
     final response = await _aiService.chatWithAI(text);
 
     setState(() {
@@ -47,7 +45,7 @@ class _ChatScreenState extends State<ChatScreen> {
           onResult: (val) => setState(() {
             _controller.text = val.recognizedWords;
           }),
-          localeId: 'ja_JP', // ဂျပန်လို ပြောတာကို ဖမ်းမယ်
+          localeId: 'ja_JP', 
         );
       }
     } else {
@@ -59,7 +57,6 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Cloud Blue Background
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
@@ -71,7 +68,6 @@ class _ChatScreenState extends State<ChatScreen> {
         child: SafeArea(
           child: Column(
             children: [
-              // Custom AppBar
               Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: Row(
@@ -92,7 +88,6 @@ class _ChatScreenState extends State<ChatScreen> {
                 ),
               ),
 
-              // Chat Area
               Expanded(
                 child: _messages.isEmpty
                     ? Center(
@@ -113,20 +108,18 @@ class _ChatScreenState extends State<ChatScreen> {
                       ),
               ),
 
-              // Loading Indicator
               if (_isLoading)
                 const Padding(
                   padding: EdgeInsets.all(8.0),
                   child: CircularProgressIndicator(color: Colors.lightBlueAccent),
                 ),
 
-              // Input Area (Glass Style)
               Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.15), // Glass
+                    color: Colors.white.withOpacity(0.15),
                     borderRadius: BorderRadius.circular(30),
                     border: Border.all(color: Colors.white.withOpacity(0.3)),
                   ),
@@ -145,7 +138,6 @@ class _ChatScreenState extends State<ChatScreen> {
                         ),
                       ),
                       
-                      // မိုက်ခရိုဖုန်း ခလုတ်
                       IconButton(
                         icon: Icon(
                           _isListening ? Icons.mic : Icons.mic_none,
@@ -154,7 +146,6 @@ class _ChatScreenState extends State<ChatScreen> {
                         onPressed: _listen,
                       ),
                       
-                      // ပို့မယ့်ခလုတ်
                       IconButton(
                         icon: const Icon(Icons.send, color: Colors.lightBlueAccent),
                         onPressed: () => _sendMessage(_controller.text),
@@ -170,7 +161,6 @@ class _ChatScreenState extends State<ChatScreen> {
     );
   }
 
-  // Chat Bubble ပုံစံ
   Widget _buildMessageBubble(String text, bool isUser) {
     return Align(
       alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
@@ -179,8 +169,8 @@ class _ChatScreenState extends State<ChatScreen> {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: isUser 
-              ? Colors.lightBlueAccent.withOpacity(0.3) // User အတွက်
-              : Colors.white.withOpacity(0.1),           // AI အတွက်
+              ? Colors.lightBlueAccent.withOpacity(0.3)
+              : Colors.white.withOpacity(0.1),
           borderRadius: BorderRadius.only(
             topLeft: const Radius.circular(20),
             topRight: const Radius.circular(20),
@@ -200,7 +190,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 height: 1.5,
               ),
             ),
-            if (!isUser) // AI ဖြေတဲ့စာဆိုရင် အသံပြန်နားထောင်ဖို့ Speaker ခလုတ်ပြမယ်
+            if (!isUser) 
               Align(
                 alignment: Alignment.centerRight,
                 child: IconButton(
