@@ -15,19 +15,42 @@ jobs:
         flutter-version: '3.22.0'
         channel: 'stable'
     
+    # ၁။ Flutter Project အခြေခံကို အရင်ဆောက်မယ်
     - name: Create Flutter Android Base
       run: flutter create --platforms=android --project-name igarashi_ai .
       
-    - name: Force Update Kotlin & Gradle
+    # ၂။ Kotlin နဲ့ Gradle ကို အတင်းအသစ်ပြောင်းမယ် (ဒီတစ်ခါ ဖိုင်ကို တိုက်ရိုက်ရေးခိုင်းမယ်)
+    - name: Force Update Kotlin
       run: |
-        sed -i 's/ext.kotlin_version = .*/ext.kotlin_version = "1.9.22"/' android/build.gradle
-        sed -i 's/com.android.tools.build:gradle:.*/com.android.tools.build:gradle:8.3.0/' android/build.gradle
-        sed -i 's/distributionUrl=.*/distributionUrl=https\\:\/\/services.gradle.org\/distributions\/gradle-8.4-all.zip/' android/gradle/wrapper/gradle-wrapper.properties
-        
-    # ဒီအဆင့်က Maven Server ကို Google ရဲ့ Server ကို ပြောင်းပေးတာပါ (Error ဖြေရှင်းဖို့)
-    - name: Change Maven Repository
-      run: |
-        sed -i 's|maven { url "https://repo.maven.apache.org/maven2" }|maven { url "https://maven.google.com" }|g' android/build.gradle
+        echo "buildscript {" > android/build.gradle
+        echo "    ext.kotlin_version = '1.9.22'" >> android/build.gradle
+        echo "    repositories {" >> android/build.gradle
+        echo "        google()" >> android/build.gradle
+        echo "        mavenCentral()" >> android/build.gradle
+        echo "    }" >> android/build.gradle
+        echo "    dependencies {" >> android/build.gradle
+        echo "        classpath 'com.android.tools.build:gradle:8.3.0'" >> android/build.gradle
+        echo "        classpath \"org.jetbrains.kotlin:kotlin-gradle-plugin:\$kotlin_version\"" >> android/build.gradle
+        echo "    }" >> android/build.gradle
+        echo "}" >> android/build.gradle
+        echo "" >> android/build.gradle
+        echo "allprojects {" >> android/build.gradle
+        echo "    repositories {" >> android/build.gradle
+        echo "        google()" >> android/build.gradle
+        echo "        mavenCentral()" >> android/build.gradle
+        echo "    }" >> android/build.gradle
+        echo "}" >> android/build.gradle
+        echo "" >> android/build.gradle
+        echo "rootProject.buildDir = '../build'" >> android/build.gradle
+        echo "subprojects {" >> android/build.gradle
+        echo "    project.buildDir = \"\${rootProject.buildDir}/\${project.name}\"" >> android/build.gradle
+        echo "}" >> android/build.gradle
+        echo "subprojects {" >> android/build.gradle
+        echo "    project.evaluationDependsOn(':app')" >> android/build.gradle
+        echo "}" >> android/build.gradle
+        echo "tasks.register(\"clean\", Delete) {" >> android/build.gradle
+        echo "    delete rootProject.buildDir" >> android/build.gradle
+        echo "}" >> android/build.gradle
         
     - name: Get dependencies
       run: flutter pub get
