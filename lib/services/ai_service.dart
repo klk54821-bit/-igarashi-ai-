@@ -3,11 +3,11 @@ import 'package:http/http.dart' as http;
 import 'package:flutter_tts/flutter_tts.dart';
 
 class AIService {
+  // ဒီနေရာမှာ သင့်ရဲ့ Gemini API Key ကို ထည့်ပါ
   final String apiKey = 'AQ.Ab8RN6ISHZ86Wgb-fCsX1TeK5cmjKzq9mEOhgTj6i4rtRjFaRA'; 
   final FlutterTts _flutterTts = FlutterTts();
 
   AIService() {
-    // ဂျပန်စကားပြောအောင် သတ်မှတ်မယ်
     _flutterTts.setLanguage("ja-JP");
     _flutterTts.setSpeechRate(0.5); 
     _flutterTts.setPitch(1.0);
@@ -44,7 +44,6 @@ class AIService {
         final data = jsonDecode(response.body);
         String reply = data['candidates'][0]['content']['parts'][0]['text'];
         
-        // ဂျပန်စာသားတွေကို ရှာပြီး အသံထွက်ဖတ်ခိုင်းမယ် (မြန်မာစာတွေ မပါအောင် ဖျက်ပြီး)
         String japaneseOnly = reply.replaceAll(RegExp(r'[\u1000-\u109F]'), ''); 
         speak(japaneseOnly);
         
@@ -57,12 +56,10 @@ class AIService {
     }
   }
 
-  // အသံထွက်ဖတ်တဲ့ Function
   Future<void> speak(String text) async {
     await _flutterTts.speak(text);
   }
 
-  // အသံဖတ်နေတာကို ရပ်တဲ့ Function
   Future<void> stopSpeaking() async {
     await _flutterTts.stop();
   }
