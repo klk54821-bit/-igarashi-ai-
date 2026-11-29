@@ -3,7 +3,7 @@ import 'package:http/http.dart' as http;
 
 class AIService {
   // ဒီနေရာမှာ သင့်ရဲ့ Gemini API Key ကို ထည့်ပါ
-  final String apiKey = 'သင့်_API_KEY_ဒီမှာထည့်'; 
+  final String apiKey = 'AQ.Ab8RN6ISHZ86Wgb-fCsX1TeK5cmjKzq9mEOhgTj6i4rtRjFaRA'; 
   
   final String systemPrompt = """
   You are "Igarashi", a fun and chill conversation buddy.
@@ -13,7 +13,7 @@ class AIService {
   """;
 
   Future<String> chatWithAI(String userText) async {
-    if (apiKey.isEmpty || apiKey == 'သင့်_API_KEY_ဒီမှာထည့်') {
+    if (apiKey.isEmpty || apiKey == 'AQ.Ab8RN6ISHZ86Wgb-fCsX1TeK5cmjKzq9mEOhgTj6i4rtRjFaRA') {
       return "API Key မထည့်ရသေးပါဘူး။ ai_service.dart ထဲမှာ Key ထည့်ပေးပါဦး။";
     }
 
