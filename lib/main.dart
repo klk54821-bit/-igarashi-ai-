@@ -17,7 +17,7 @@ class IgarashiApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: Brightness.dark,
-        scaffoldBackgroundColor: const Color(0xFF0F172A), // Cloud Blue အမှောင်
+        scaffoldBackgroundColor: const Color(0xFF0F172A),
         textTheme: GoogleFonts.poppinsTextTheme(ThemeData.dark().textTheme),
       ),
       home: const HomeScreen(),
@@ -37,7 +37,6 @@ class HomeScreen extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            // Cloud Blue Gradient
             colors: [Color(0xFF0F172A), Color(0xFF1E3A8A), Color(0xFF3B82F6)],
           ),
         ),
@@ -47,7 +46,6 @@ class HomeScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Title
               Text(
                 'IGARASHI AI',
                 textAlign: TextAlign.center,
@@ -61,7 +59,6 @@ class HomeScreen extends StatelessWidget {
               
               const SizedBox(height: 10),
               
-              // Tagline
               Text(
                 'သင့်ရဲ့ ဂျပန်စကားပြော သူငယ်ချင်း',
                 textAlign: TextAlign.center,
@@ -73,7 +70,6 @@ class HomeScreen extends StatelessWidget {
 
               const SizedBox(height: 60),
 
-              // Glass Button 1
               _buildGlassButton(
                 context: context,
                 title: 'AI နဲ့ စကားပြောမယ်',
@@ -89,7 +85,6 @@ class HomeScreen extends StatelessWidget {
               
               const SizedBox(height: 20),
 
-              // Glass Button 2
               _buildGlassButton(
                 context: context,
                 title: 'နေ့စဉ် သင်ခန်းစာ',
@@ -116,9 +111,9 @@ class HomeScreen extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 24),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.1), // Glass effect
+          color: Colors.white.withOpacity(0.1),
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: Colors.white.withOpacity(0.3)), // Glass border
+          border: Border.all(color: Colors.white.withOpacity(0.3)),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.1),
